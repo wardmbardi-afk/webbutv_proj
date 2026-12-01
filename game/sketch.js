@@ -29,7 +29,7 @@ function draw() {
     fill(255);
     rect(0, 0, width, height);
     fill(0);
-    textSize(18);
+    textSize(18); 
     textAlign(CENTER, CENTER);
     text("Click or press ENTER to start", width / 2, height / 2);
 
@@ -63,6 +63,7 @@ function draw() {
     rect(carX + carWidth - 12, carY + carHeight - 10, 10, 5);
     fill(0, 0, 255);
     rect(carX + 4, carY + 22, carWidth - 8, carHeight - 40, 5);
+  
 
     // Styr bilen med piltangenterna
     if (keyIsDown(LEFT_ARROW) && carX > 20) {
