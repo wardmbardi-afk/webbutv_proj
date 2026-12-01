@@ -459,8 +459,76 @@ footer h5 {
 }
 
 @media (max-width: 600px) {
-    .header_container { border-radius: 24px; justify-content: center; }
     .page-container { padding: 2rem 1.25rem; }
     h1 { font-size: 2rem; }
     .piano-keys { height: 90px; }
+}
+
+/* ==========================================================================
+7. Mobile Menu Button
+   ========================================================================== */
+
+/* Hidden on desktop */
+.menu_toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 0 10px;
+    background: rgba(238, 234, 215, 0.08);
+    border: 1px solid var(--card-border);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.menu_toggle span {
+    display: block;
+    height: 2px;
+    width: 100%;
+    background: var(--cream-light);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Turns into an X when open */
+.header_container.open .menu_toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.header_container.open .menu_toggle span:nth-child(2) { opacity: 0; }
+.header_container.open .menu_toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Phone layout */
+@media (max-width: 700px) {
+    .header_container {
+        justify-content: space-between;
+        border-radius: 24px;
+    }
+
+    .menu_toggle {
+        display: flex;
+    }
+
+    /* Hide links and the Spela button until the menu is opened */
+    .nav_bar,
+    .nav_bar_signup {
+        display: none;
+        width: 100%;
+    }
+
+    .header_container.open .nav_bar {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 8px 4px;
+        text-align: center;
+    }
+
+    .header_container.open .nav_bar a {
+        font-size: 15px;
+    }
+
+    .header_container.open .nav_bar_signup {
+        display: flex;
+        justify-content: center;
+    }
 }

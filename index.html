@@ -10,13 +10,20 @@
 <body>
 
     <!-- GLASSMORPHISM MENY -->
-    <nav class="header_container">
+    <nav class="header_container" id="navbar">
         <div class="logo_part1">
             WARD <span>// 2.0</span>
         </div>
 
+        <!-- MENYKNAPP (syns bara på mobil) -->
+        <button class="menu_toggle" id="menuToggle" aria-label="Öppna meny" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
         <ul class="nav_bar">
-            <li><a href="#vem-ar-jag">Om mig</a></li>  
+            <li><a href="#vem-ar-jag">Om mig</a></li>
             <li><a href="#kontakt">Kontakt</a></li>
             <li><a href="avstamning-1.html">Öppet hus </a></li>
             <li><a href="shawarma.html">Shawarma recept</a></li>
@@ -86,8 +93,9 @@
         </footer>
     </main>
 
-    <!-- LITET SKRIPT SOM TONAR IN INNEHÅLLET VID SKROLL -->
+    <!-- SKRIPT -->
     <script>
+        // Tonar in innehållet vid skroll
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
@@ -97,6 +105,23 @@
         }, { threshold: 0.1 });
 
         document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // Mobilmeny
+        const navbar = document.getElementById('navbar');
+        const menuToggle = document.getElementById('menuToggle');
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = navbar.classList.toggle('open');
+            menuToggle.setAttribute('aria-expanded', isOpen);
+        });
+
+        // Stäng menyn när man trycker på en länk
+        document.querySelectorAll('.nav_bar a').forEach((link) => {
+            link.addEventListener('click', () => {
+                navbar.classList.remove('open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
     </script>
 </body>
 </html>
