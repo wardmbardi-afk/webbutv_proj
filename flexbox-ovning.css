@@ -141,45 +141,70 @@ header a:hover {
 
 /* --- ÖVNING 1: Klassisk Navbar --- */
 .header-1 {
-
+ display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
 }
-
 .nav-list-1 {
-
+ display: flex;
+ list-style: none;
+  gap: 20px;
+  
 }
+
 
 
 /* --- ÖVNING 2: Centrerad Header --- */
 .header-2 {
-
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
 }
 
 .nav-list-2 {
-
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap:24px;
+  list-style: none;
 }
 
 
 /* --- ÖVNING 3: Tre-delad Header --- */
 .header-3 {
-
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .nav-list-3 {
-
+  display: flex;
+  list-style: none;
+  flex-direction: row;
+  gap: 20px;
 }
 
 
 /* --- ÖVNING 4: Sidfot --- */
 .footer-columns {
+  display: flex;
+  gap: 30px;
+  flex-wrap: wrap;
 
 }
 
 .footer-col {
-
+  flex: 1;
+  min-width: 180px;
 }
-
 .footer-bottom {
-
+display: flex;
+  justify-content: space-between;
+ 
 }
 
 .legal-links {
+}

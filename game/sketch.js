@@ -8,10 +8,12 @@ let enemyX = 100;
 let enemyY = -60;
 let enemyWidth = 35;
 let enemyHeight = 60;
-let enemySpeed = 4;
+let enemySpeed = 6 ;
+let worldSpeed=4;
 let carColors = ['green', 'purple', 'orange', 'pink', 'cyan'];
 let enemyColor = 'red';
 let lineY = -60;
+let treeY = -100;
 
 let score = 0;
 let highScore = 0; // Sparar ditt bästa resultat
@@ -36,8 +38,13 @@ function draw() {
   
   } 
   else if (gameState === "PLAY") {
+    // Rita gräset
+    fill(88,234,66);
+    rect(0, 0, 30, height);
+    rect(width - 30, 0, 30, height);
+    
     // Flytta och rita vägmarkeringar
-    lineY += enemySpeed;
+    lineY += worldSpeed;
     if (lineY >= 0) {
       lineY = -40;
     }
@@ -45,11 +52,21 @@ function draw() {
     for (let i = lineY; i < height; i += 40) {
       rect(145, i, 10, 20);
     }
-
-    // Rita gräset
+    treeY += worldSpeed;
+    if (treeY >= 0) {
+      treeY = -100;
+    }
     fill(34, 139, 34);
-    rect(0, 0, 20, height);
-    rect(width - 20, 0, 20, height);
+    for (let i = treeY; i < height; i += 100) {
+      rect(3, i, 16, 40);
+      rect(width - 17, i + 50, 16, 40);
+    }
+    fill(139, 69, 19);
+    for (let i = treeY; i < height; i += 100) {
+      rect(10, i + 40, 5, 10);
+      rect(width - 11, i + 90, 5, 10);
+    }
+  
 
     // Rita spelarens bil
     fill(255, 0, 0);
