@@ -2,15 +2,15 @@ let carX = 133;
 let carY = 400; 
 let carWidth = 35;
 let carHeight = 60;
-let carSpeed = 5;
+let carSpeed = 10;
 
 let enemyX = 100;
 let enemyY = -60;
 let enemyWidth = 35;
 let enemyHeight = 60;
-let enemySpeed = 6 ;
-let worldSpeed=4;
-let carColors = ['green', 'purple', 'orange', 'pink', 'cyan'];
+let enemySpeed = 12 ;
+let worldSpeed=8;
+let carColors = ['green', 'purple', 'orange', 'pink', 'cyan', 'white'];
 let enemyColor = 'red';
 let lineY = -60;
 let treeY = -100;
@@ -22,15 +22,19 @@ let gameState = 'menu'; // 'menu', 'PLAY', 'gameover'
 function setup() {
   createCanvas(300, 500);
 }
-
+ 
 function draw() {
   background(50); // Mörkgrå asfalt 
   noStroke();
 
   if (gameState === "menu") {
-    fill(255);
+    fill(144,213,255); // Ljusblå bakgrund
     rect(0, 0, width, height);
     fill(0);
+    textSize(32);
+    textAlign(CENTER, CENTER);
+    
+    text("GTA 10", width / 2, height / 2 - 50);
     textSize(18); 
     textAlign(CENTER, CENTER);
     text("Click or press ENTER to start", width / 2, height / 2);
@@ -42,6 +46,8 @@ function draw() {
     fill(88,234,66);
     rect(0, 0, 30, height);
     rect(width - 30, 0, 30, height);
+
+    // Rita 
     
     // Flytta och rita vägmarkeringar
     lineY += worldSpeed;
@@ -83,10 +89,10 @@ function draw() {
   
 
     // Styr bilen med piltangenterna
-    if (keyIsDown(LEFT_ARROW) && carX > 20) {
+    if (keyIsDown(LEFT_ARROW) && carX > 33) {
       carX -= carSpeed;
     }
-    if (keyIsDown(RIGHT_ARROW) && carX < width - carWidth - 20) {
+    if (keyIsDown(RIGHT_ARROW) && carX < width - carWidth - 33) {
       carX += carSpeed;
     }   
 
@@ -99,7 +105,7 @@ function draw() {
       score += 1;
       enemySpeed += 0.25; // Ökar farten på både bil och vägmarkeringar
     }
-
+    
     // Rita mötande bil 
     fill(enemyColor);
     rect(enemyX, enemyY, enemyWidth, enemyHeight, 5);
@@ -171,7 +177,8 @@ function resetGame() {
   carY = 400;
   enemyY = -60;
   enemyX = random(40, width - 40 - enemyWidth);
-  enemySpeed = 4; // Återställer farten till startvärdet
+  enemySpeed = 12; // Återställer farten till startvärdet
   score = 0;
   gameState = "PLAY";
 }
+
