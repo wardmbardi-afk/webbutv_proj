@@ -1,20 +1,23 @@
-let carX = 133;
-let carY = 400; 
-let carWidth = 35;
-let carHeight = 60;
-let carSpeed = 10;
-
-let enemyX = 100;
-let enemyY = -60;
-let enemyWidth = 35;
-let enemyHeight = 60;
-let enemySpeed = 12 ;
+/* global createCanvas, background, noStroke, fill, rect, text, textSize, textAlign, keyIsDown, LEFT_ARROW, RIGHT_ARROW, random, width, height, ENTER, keyCode, key, mousePressed, CENTER, TOP, LEFT */
+let player={
+  x: 133,
+  y: 400,
+  w: 35,
+  h: 60,
+  s: 10
+};
+let enemy={
+  x: 100,
+  y: -60,
+  w: 35,
+  h: 60,
+  s: 12
+};
 let worldSpeed=8;
 let carColors = ['green', 'purple', 'orange', 'pink', 'cyan', 'white'];
 let enemyColor = 'red';
 let lineY = -60;
 let treeY = -100;
-
 let score = 0;
 let highScore = 0; // Sparar ditt bästa resultat
 let gameState = 'menu'; // 'menu', 'PLAY', 'gameover'
@@ -28,18 +31,27 @@ function draw() {
   noStroke();
 
   if (gameState === "menu") {
-    fill(144,213,255); // Ljusblå bakgrund
+    fill(4, 3, 72); // Ljusblå bakgrund
     rect(0, 0, width, height);
-    fill(0);
-    textSize(32);
-    textAlign(CENTER, CENTER);
-    
+    fill (50)
+    rect(0,430,300,100,)
+    fill ("green")
+    rect(0,450,300,100,)
+    fill ("white")
+    rect(28,230,250,40,40)
+    fill (255, 0, 0)//red car
+    rect(100,380,100,40,9)
+    rect(120,360,50,40,9)
+     fill(0)
+    rect(155,405,35,35,100) 
+    rect(105,405,35,35,100)
+    fill(255)
+    textSize(60)
     text("GTA 10", width / 2, height / 2 - 50);
+    fill(0)
     textSize(18); 
     textAlign(CENTER, CENTER);
     text("Click or press ENTER to start", width / 2, height / 2);
-
-  
   } 
   else if (gameState === "PLAY") {
     // Rita gräset
@@ -72,52 +84,30 @@ function draw() {
       rect(10, i + 40, 5, 10);
       rect(width - 11, i + 90, 5, 10);
     }
-  
 
     // Rita spelarens bil
-    fill(255, 0, 0);
-    rect(carX, carY, carWidth, carHeight, 5);
-    fill(200, 0, 0);
-    rect(carX, carY, carWidth, carHeight - 15, 5);
-    fill(160, 0, 0);
-    rect(carX, carY, carWidth, carHeight - 40, 5);
-    fill(255, 255, 0);
-    rect(carX + 2, carY + carHeight - 10, 10, 5);
-    rect(carX + carWidth - 12, carY + carHeight - 10, 10, 5);
-    fill(0, 0, 255);
-    rect(carX + 4, carY + 22, carWidth - 8, carHeight - 40, 5);
-  
+    drawCar(player.x, player.y, player.w, player.h, true);
 
     // Styr bilen med piltangenterna
-    if (keyIsDown(LEFT_ARROW) && carX > 33) {
-      carX -= carSpeed;
+    if (keyIsDown(LEFT_ARROW) && player.x > 33) {
+      player.x -= player.s;
     }
-    if (keyIsDown(RIGHT_ARROW) && carX < width - carWidth - 33) {
-      carX += carSpeed;
+    if (keyIsDown(RIGHT_ARROW) && player.x < width - player.w - 33) {
+      player.x += player.s;
     }   
 
     // Flytta mötande bil och öka farten vid poäng
-    enemyY = enemyY + enemySpeed;
-    if (enemyY > height) {
-      enemyY = -enemyHeight;
-      enemyX = random(40, width - 40 - enemyWidth);
+    enemy.y = enemy.y + enemy.s;
+    if (enemy.y > height) {
+      enemy.y = -enemy.h;
+      enemy.x = random(40, width - 40 - enemy.w);
       enemyColor = random(carColors);
       score += 1;
-      enemySpeed += 0.25; // Ökar farten på både bil och vägmarkeringar
+      enemy.s += 0.25; // Ökar farten på både bil och vägmarkeringar
     }
     
     // Rita mötande bil 
-    fill(enemyColor);
-    rect(enemyX, enemyY, enemyWidth, enemyHeight, 5);
-    fill(255, 255, 255);
-    rect(enemyX + 2, enemyY + enemyHeight - 10, 10, 5);
-    rect(enemyX + enemyWidth - 12, enemyY + enemyHeight - 10, 10, 5);
-    fill(0, 0, 255);
-    rect(enemyX + 4, enemyY + 22, enemyWidth - 8, enemyHeight - 40, 5);
-    fill(0, 0, 0, 55);
-    rect(enemyX, enemyY, enemyWidth, enemyHeight - 15, 5);
-    fill(0, 0, 0, 95);
-    rect(enemyX, enemyY, enemyWidth, enemyHeight - 40, 5);
+    drawCar(enemy.x, enemy.y, enemy.w, enemy.h, false, enemyColor);
 
     // Visa poängen
     fill(255);
@@ -127,10 +117,10 @@ function draw() {
 
     // Kolla kollision
     if (
-      carX < enemyX + enemyWidth &&
-      carX + carWidth > enemyX &&
-      carY < enemyY + enemyHeight &&
-      carY + carHeight > enemyY
+      player.x < enemy.x + enemy.w &&
+      player.x + player.w > enemy.x &&
+      player.y < enemy.y + enemy.h &&
+      player.y + player.h > enemy.y
     ) {
       // Uppdatera highscore om nuvarande poäng är högre
       if (score > highScore) {
@@ -157,12 +147,11 @@ function draw() {
     fill(255);
     textSize(13);
     text("Klicka eller tryck ENTER för att spela igen", width / 2, height / 2 + 65);
-
   }
 }
 
 // Startar eller startar om med ENTER eller mellanslag
-function keyPressed() {
+function keyPressed()  {
   if (keyCode === ENTER || key === ' ' || keyCode === 32) {
     if (gameState === "menu") {
       gameState = "PLAY";
@@ -172,13 +161,30 @@ function keyPressed() {
   }
 }
 
-function resetGame() {
-  carX = 133;
-  carY = 400;
-  enemyY = -60;
-  enemyX = random(40, width - 40 - enemyWidth);
-  enemySpeed = 12; // Återställer farten till startvärdet
-  score = 0;
-  gameState = "PLAY";
+function mousePressed() {
+  if (gameState === "menu") {
+    gameState = "PLAY";
+  } else if (gameState === "gameover") {
+    resetGame();
+  }
 }
 
+function resetGame() {
+  player.x = 133;
+  player.y = 400;
+  enemy.y = -60;
+  enemy.x = random(40, width - 40 - enemy.w);
+  enemy.s = 12; // Återställer farten till startvärdet
+  score = 0;
+  gameState = "PLAY"; 
+}
+
+function drawCar(x, y, w, h, isPlayer, colorName = "red") {
+  fill(isPlayer ? colorName : colorName);
+  rect(x, y, w, h, 5);
+  fill(isPlayer ? 200 : 255, isPlayer ? 0 : 255, isPlayer ? 0 : 255);
+  rect(x + 2, y + h - 10, 10, 5);
+  rect(x + w - 12, y + h - 10, 10, 5);
+  fill(0, 0, 255);
+  rect(x + 4, y + 22, w - 8, h - 40, 5);
+}
